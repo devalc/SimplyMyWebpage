@@ -1,0 +1,123 @@
+{{ define "main" }}
+<main id="main-content">
+  <section class="hero">
+    <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Earth observation · Water security</p>
+        <h1>Turning a view from above into <em>action on the ground.</em></h1>
+        <p class="hero-deck">I’m Chinmay Deval, a water resources scientist and geospatial specialist. I use satellite data and hydrology to inform decisions about water and the environment.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="{{ "/project/" | relURL }}">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="{{ "/about/" | relURL }}">About my approach <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img src="{{ "/about/sidebar/avatar.png" | relURL }}" width="1080" height="1080" alt="Portrait of Chinmay Deval">
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="visual-note note-one"><span>01</span> Observe</div>
+          <div class="visual-note note-two"><span>03</span> Decide</div>
+        </div>
+      </div>
+    </div>
+    <div class="shell hero-index" aria-label="Areas of expertise">
+      <span>Remote sensing</span><span>Hydrology</span><span>Geospatial AI</span><span>Decision support</span>
+    </div>
+  </section>
+
+  <section class="positioning section">
+    <div class="shell positioning-grid">
+      <div>
+        <p class="section-number">01 / Practice</p>
+        <h2>Science becomes valuable when people can use it.</h2>
+      </div>
+      <div class="positioning-copy">
+        <p class="lead">My work sits between rigorous environmental research and the real decisions made by agencies, communities, and technical partners.</p>
+        <p>At NASA EarthRISE, I help partners use NASA Earth science to guide decisions and take action. I also serve as one of the Associate Program Managers for NASA’s Earth Action Water Resources Program, where I help connect NASA observations, models, and expertise with water-resource decisions.</p>
+        <a class="text-link" href="{{ "/about/" | relURL }}">How I work across disciplines <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="shell practice-flow" aria-label="How the work connects">
+      <article><span>01</span><h3>Observe</h3><p>Satellite and geospatial data reveal environmental patterns across scales.</p></article>
+      <i aria-hidden="true">→</i>
+      <article><span>02</span><h3>Understand</h3><p>Hydrologic models and analysis turn observations into defensible evidence.</p></article>
+      <i aria-hidden="true">→</i>
+      <article><span>03</span><h3>Apply</h3><p>Co-developed tools and clear communication put science into practice.</p></article>
+    </div>
+  </section>
+
+  <section class="selected-work section section-dark">
+    <div class="shell section-heading">
+      <div><p class="section-number">02 / Selected work</p><h2>Research built for use.</h2></div>
+      <a class="text-link text-link-light" href="{{ "/project/" | relURL }}">View all projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="shell work-stack">
+      {{ $featured := slice
+        (.Site.GetPage "/project/ETPersistance")
+        (.Site.GetPage "/project/Pi-VAT")
+        (.Site.GetPage "/project/The_Deval_in_the_Details_Report")
+      }}
+      {{ range $index, $item := $featured }}
+      {{ with $item }}
+      <article class="work-row">
+        <a class="work-image" href="{{ .RelPermalink }}">
+          {{ $image := (.Resources.ByType "image").GetMatch "*feature*" }}
+          {{ with $image }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
+        </a>
+        <div class="work-copy">
+          <p class="work-meta">0{{ add $index 1 }} / {{ if eq $index 0 }}Earth observation{{ else if eq $index 1 }}Decision support{{ else }}Hydrologic modeling{{ end }}</p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Params.excerpt | markdownify }}</p>
+          <a class="text-link text-link-light" href="{{ .RelPermalink }}">View project <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="evidence section">
+    <div class="shell evidence-grid">
+      <div class="evidence-intro">
+        <p class="section-number">03 / Evidence</p>
+        <h2>A body of work spanning scales and sectors.</h2>
+        <p>From field-scale crop water use to global hydrologic information, my research connects methods, tools, and people.</p>
+      </div>
+      <div class="evidence-list">
+        <a href="{{ "/publications/" | relURL }}"><span>Peer-reviewed research</span><strong>{{ len (where .Site.RegularPages "Section" "publications") }}</strong><i>Explore publications →</i></a>
+        <a href="{{ "/talk/" | relURL }}"><span>Conference talks & webinars</span><strong>{{ len (where .Site.RegularPages "Section" "talk") }}</strong><i>Browse talks →</i></a>
+        <a href="{{ "/project/" | relURL }}"><span>Open tools & projects</span><strong>{{ len (where .Site.RegularPages "Section" "project") }}</strong><i>See the work →</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="writing section">
+    <div class="shell section-heading">
+      <div><p class="section-number">04 / Field notes</p><h2>Ideas, methods, and lessons.</h2></div>
+      <a class="text-link" href="{{ "/blog/" | relURL }}">Read all writing <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="shell writing-grid">
+      {{ range first 3 (where .Site.RegularPages.ByDate.Reverse "Section" "blog") }}
+      <article>
+        {{ $image := (.Resources.ByType "image").GetMatch "*feature*" }}
+        <a class="writing-image" href="{{ .RelPermalink }}">{{ with $image }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}</a>
+        <p class="article-meta">{{ .Date.Format "02 Jan 2006" }} · {{ .ReadingTime }} min read</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Params.excerpt }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  <section class="contact-band">
+    <div class="shell">
+      <p class="eyebrow"><span></span> Collaboration</p>
+      <h2>Let’s connect science to decisions and actions on the ground.</h2>
+      <p>I’m interested in research partnerships, applied Earth-observation projects, and conversations about water, climate, and environmental decision-making.</p>
+      <a class="button button-light" href="{{ "/contact/" | relURL }}">Start a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+{{ end }}
