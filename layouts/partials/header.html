@@ -1,0 +1,33 @@
+{{ $page := . }}
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" role="banner">
+  <nav class="site-nav shell" aria-label="Primary navigation">
+    <a class="site-brand" href="{{ "/" | relURL }}" aria-label="Chinmay Deval, home">
+      <span class="brand-mark" aria-hidden="true">CD</span>
+      <span class="brand-copy"><strong>Chinmay Deval</strong><small>Earth Observations · Water Resources · Decisions</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-links">
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+    <div class="site-links" id="site-links">
+      {{ range .Site.Menus.header }}
+        {{ $active := or ($page.IsMenuCurrent "header" .) ($page.HasMenuCurrent "header" .) }}
+        {{ $active = or $active (eq $page.Section (trim .URL "/")) }}
+        <a class="{{ if $active }}active{{ end }}" href="{{ .URL | relURL }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+      <a class="nav-contact" href="{{ "/contact/" | relURL }}">Connect <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const button = document.querySelector(".nav-toggle");
+    const links = document.querySelector(".site-links");
+    if (!button || !links) return;
+    button.addEventListener("click", function () {
+      const open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open));
+      links.classList.toggle("is-open", !open);
+    });
+  });
+</script>
