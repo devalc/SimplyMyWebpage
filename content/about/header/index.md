@@ -3,9 +3,9 @@
 text_align_right: false
 show_title_as_headline: false
 headline: |
-  <i class="fas fa-handshake pr2"></i> Hi there! Welcome.
+  What makes scientific information useful when someone has a decision to make?
 ---
 
 <!-- this is a subheadline -->
 
-<font size="5"><span style="color:#FF3C38"><i class="fas fa-puzzle-piece pr2"></i> **My name is Chinmay. I am a water resources scientist and a geospatial specialist with a passion for using technology and data-driven insights to solve multi-disciplinary, 21<sup>st</sup>-century challenges.** </span></font>
+I’m Chinmay Deval, a water resources scientist and geospatial specialist. I work with partners to put Earth science into action by shaping research around the decisions they face, from managing water resources to preparing for climate-related risks.
