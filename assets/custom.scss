@@ -102,8 +102,8 @@ img { display: block; max-width: 100%; }
 .visual-note { position: absolute; padding: 10px 12px; background: var(--deep); color: var(--white); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .visual-note span { color: var(--aqua); margin-right: 10px; }
 .note-one { left: -30px; top: 20%; }
-.note-two { right: -24px; bottom: 15%; background: var(--rust); }
-.note-two span { color: var(--white); }
+.note-two { right: -12px; top: 6%; }
+.note-three { right: -24px; bottom: 15%; }
 .hero-lines { position: absolute; inset: 0; pointer-events: none; opacity: .3; }
 .hero-lines i { position: absolute; display: block; width: 45%; height: 17%; left: -18%; border: 1px solid rgba(16,43,45,.22); border-radius: 50%; transform: rotate(-13deg); }
 .hero-lines i:nth-child(1) { top: 15%; }.hero-lines i:nth-child(2) { top: 22%; width: 51%; }.hero-lines i:nth-child(3) { top: 30%; width: 56%; }.hero-lines i:nth-child(4) { top: 39%; width: 61%; }.hero-lines i:nth-child(5) { top: 49%; width: 66%; }

@@ -14,11 +14,12 @@
       </div>
       <div class="hero-visual">
         <div class="portrait-frame">
-          <img src="{{ "/about/sidebar/avatar.png" | relURL }}" width="1080" height="1080" alt="Portrait of Chinmay Deval">
+          <img src="{{ "/img/Deval_headshot.jpg" | relURL }}" width="1233" height="1435" alt="Portrait of Chinmay Deval">
           <div class="orbit orbit-one" aria-hidden="true"></div>
           <div class="orbit orbit-two" aria-hidden="true"></div>
           <div class="visual-note note-one"><span>01</span> Observe</div>
-          <div class="visual-note note-two"><span>03</span> Decide</div>
+          <div class="visual-note note-two"><span>02</span> Understand</div>
+          <div class="visual-note note-three"><span>03</span> Decide</div>
         </div>
       </div>
     </div>
@@ -42,7 +43,7 @@
     <div class="shell practice-flow" aria-label="How the work connects">
       <article><span>01</span><h3>Observe</h3><p>Satellite and geospatial data reveal environmental patterns across scales.</p></article>
       <i aria-hidden="true">→</i>
-      <article><span>02</span><h3>Understand</h3><p>Hydrologic models and analysis turn observations into defensible evidence.</p></article>
+      <article><span>02</span><h3>Understand</h3><p>Start with the decisions partners need to make. Work with them to turn Earth observations and model results into information they can use.</p></article>
       <i aria-hidden="true">→</i>
       <article><span>03</span><h3>Apply</h3><p>Co-developed tools and clear communication put science into practice.</p></article>
     </div>
@@ -81,14 +82,13 @@
   <section class="evidence section">
     <div class="shell evidence-grid">
       <div class="evidence-intro">
-        <p class="section-number">03 / Evidence</p>
-        <h2>A body of work spanning scales and sectors.</h2>
-        <p>From field-scale crop water use to global hydrologic information, my research connects methods, tools, and people.</p>
+        <h2>Research and tools</h2>
+        <p>Explore my work on crop water use, hydrologic modeling, and how Earth observations support water decisions.</p>
       </div>
       <div class="evidence-list">
-        <a href="{{ "/publications/" | relURL }}"><span>Peer-reviewed research</span><strong>{{ len (where .Site.RegularPages "Section" "publications") }}</strong><i>Explore publications →</i></a>
-        <a href="{{ "/talk/" | relURL }}"><span>Conference talks & webinars</span><strong>{{ len (where .Site.RegularPages "Section" "talk") }}</strong><i>Browse talks →</i></a>
-        <a href="{{ "/project/" | relURL }}"><span>Open tools & projects</span><strong>{{ len (where .Site.RegularPages "Section" "project") }}</strong><i>See the work →</i></a>
+        <a href="{{ "/publications/" | relURL }}"><span>Publications</span><i aria-hidden="true">→</i></a>
+        <a href="{{ "/talk/" | relURL }}"><span>Talks and webinars</span><i aria-hidden="true">→</i></a>
+        <a href="{{ "/project/" | relURL }}"><span>Projects and tools</span><i aria-hidden="true">→</i></a>
       </div>
     </div>
   </section>
